@@ -1,227 +1,110 @@
 /* Базовые стили */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
+* { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+body { background:#111419; color:#f7e7c6; -webkit-font-smoothing:antialiased; }
 
-body {
-    background: #111419; /* тёмный фон */
-    color: #f7e7c6;      /* светлый бежевый текст */
-}
+/* Секции */
+.section { padding:40px 8%; }
+.section h2 { font-size:28px; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px; }
+.section .section-text { max-width:720px; color:#d1c7aa; margin-bottom:18px; }
 
-/* Герой-секция */
-.hero {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px 8%;
-    background: radial-gradient(circle at top left, #242933 0, #111419 60%, #0b0d10 100%);
-}
-
-.hero-content {
-    max-width: 520px;
-}
-
-.hero-tagline {
-    color: #ff9a2b;           /* оранжевый */
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-.hero-title {
-    font-size: 48px;
-    line-height: 1.1;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.hero-badge {
-    display: inline-block;
-    background: #ff9a2b;
-    color: #111419;
-    font-weight: 800;
-    padding: 8px 22px;
-    border-radius: 999px;
-    margin-bottom: 20px;
-}
-
-.hero-sub {
-    max-width: 380px;
-    color: #f0e3c4;
-    margin-bottom: 25px;
-}
+/* HERO */
+.hero { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:40px 8%; background: radial-gradient(circle at top left, #242933 0, #111419 60%, #0b0d10 100%); }
+.hero-content { max-width:520px; }
+.hero-tagline { color:#ff9a2b; font-weight:700; letter-spacing:1px; margin-bottom:10px; }
+.hero-title { font-size:48px; line-height:1.05; font-weight:800; text-transform:uppercase; margin-bottom:12px; }
+.hero-badge { display:inline-block; background:#ff9a2b; color:#111419; font-weight:800; padding:8px 20px; border-radius:999px; margin-bottom:18px; }
+.hero-sub { max-width:380px; color:#f0e3c4; margin-bottom:20px; }
+.hero-buttons { display:flex; gap:12px; }
 
 /* Кнопки */
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+.btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; border:none; }
+.btn.primary { background:#ff9a2b; color:#111419; box-shadow:0 8px 22px rgba(255,154,43,0.22); }
+.btn.primary:hover { transform:translateY(-2px); }
+.btn.outline { background:transparent; border:1px solid rgba(255,154,43,0.9); color:#ff9a2b; }
+.btn.outline:hover { background:rgba(255,154,43,0.08); }
+
+/* Teacher photo */
+.hero-teacher { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:20px; }
+.teacher-photo { width:240px; height:320px; border-radius:18px; background:#222; background-position:center; background-size:cover; box-shadow:0 12px 30px rgba(0,0,0,0.6); }
+.teacher-label { background:rgba(0,0,0,0.5); padding:8px 12px; border-radius:999px; color:#f7e7c6; font-size:13px; }
+
+/* Features */
+.features-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:18px; margin-top:16px; }
+.feature-card { background:#181c25; border-radius:14px; padding:18px; border:1px solid rgba(255,154,43,0.18); }
+.feature-card h3 { color:#ff9a2b; margin-bottom:8px; }
+
+/* Footer */
+.footer { padding:16px 8%; background:#0b0d11; font-size:13px; color:#a89c81; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.footer a { color:#ff9a2b; text-decoration:none; }
+
+/* TOPBAR (orange) */
+.topbar {
+    position:sticky; top:0; z-index:120; height:56px; padding:0 8%; background:#ff9a2b; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
 }
+.topbar-left { display:flex; align-items:center; gap:10px;}
+.topbar-logo-dot { width:14px; height:14px; border-radius:50%; background:#111419; display:inline-block; }
+.topbar-title { font-size:16px; font-weight:800; color:#111419; letter-spacing:1px; }
+.topbar-right { display:flex; align-items:center; gap:10px; }
 
-.btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
+/* topbar buttons (dark boxes) */
+.topbar-btn { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; background:#111419; color:#f7e7c6; font-weight:700; cursor:pointer; border:none;}
+.topbar-btn:hover { background:#181c25; transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,0.35); }
+.avatar-circle { width:26px; height:26px; border-radius:999px; background:#ff9a2b; color:#111419; display:flex; align-items:center; justify-content:center; font-weight:800;}
 
-.btn.primary {
-    background: #ff9a2b;
-    color: #111419;
-    box-shadow: 0 6px 16px rgba(255, 154, 43, 0.35);
-}
+/* CONTACT / VIDEO */
+.video-section { background:#141820; }
+.video-wrapper { max-width:920px; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,0.6); margin-top:8px; }
+.video-wrapper iframe { width:100%; height:100%; border:0; }
 
-.btn.primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(255, 154, 43, 0.5);
-}
+/* CONTACT block */
+.contact-section { background:#141820; }
+.contact-actions { display:flex; gap:10px; margin-top:12px; }
 
-.btn.outline {
-    border: 1px solid #ff9a2b;
-    color: #ff9a2b;
-    background: transparent;
-}
+/* PROFILE card (hidden default; modal used) */
+.profile-section.hidden-by-default{display:none;}
 
-.btn.outline:hover {
-    background: rgba(255, 154, 43, 0.1);
-}
+/* PROFILE modal styles */
+.modal-overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.65); display:none; justify-content:center; align-items:center; z-index:300; padding:20px; }
+.modal-window { background:#f7f8fb; width:100%; max-width:520px; border-radius:18px; padding:18px; position:relative; box-shadow:0 30px 80px rgba(0,0,0,0.6); animation:pop 200ms ease; }
+@keyframes pop{ from{opacity:0; transform:scale(.96);} to{opacity:1; transform:scale(1);} }
+.modal-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:28px; cursor:pointer; }
+.modal-content { text-align:center; color:#222; }
 
-/* Блок с преподавателем */
-.hero-teacher {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-}
+/* modal avatar */
+.modal-content .profile-avatar-big { width:84px; height:84px; border-radius:18px; margin:8px auto; background:linear-gradient(135deg,#8a5cff,#ff8acb); display:flex; align-items:center; justify-content:center; color:white; font-size:36px; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,0.14); }
+.modal-content .profile-name { font-size:20px; margin-top:6px; }
+.modal-content .profile-username{ color:#666; margin-bottom:6px; }
+.modal-content .profile-meta{ color:#888; font-size:13px; margin-bottom:12px; }
 
-.teacher-photo {
-    width: 240px;
-    height: 320px;
-    border-radius: 24px;
-    background: #222;
-    background-position: center;
-    background-size: cover;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-}
+/* modal stats */
+.modal-content .profile-stats.small{ display:flex; justify-content:space-between; gap:10px; color:#333; margin:10px 0 12px; }
+.modal-content .stat-item { text-align:center; }
+.modal-content .stat-label{ font-size:12px; color:#888; display:block; }
+.modal-content .stat-value{ font-weight:700; font-size:16px; }
 
-/* когда будет готово фото, положи его в проект и раскомментируй строку ниже */
-/* .teacher-photo { background-image: url("teacher.jpg"); } */
+/* modal progress */
+.modal-content .profile-progress.modal-progress { margin-bottom:12px; }
+.modal-content .progress-labels{ display:flex; justify-content:space-between; color:#555; margin-bottom:6px; }
+.modal-content .progress-bar{ height:10px; background:#e9edf6; border-radius:999px; overflow:hidden; }
+.modal-content .progress-fill{ height:100%; background:linear-gradient(90deg,#ffb347,#ff9a2b); }
 
-.teacher-label {
-    background: rgba(0, 0, 0, 0.6);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    color: #f7e7c6;
-}
+/* tasks */
+.tasks-block { text-align:left; padding:8px 0; }
+.tasks-list { list-style:none; display:block; margin:6px 0 10px; max-height:220px; overflow:auto; padding-right:6px; }
+.tasks-list li { display:flex; align-items:center; gap:8px; padding:8px; background:#fff; border-radius:10px; margin-bottom:8px; }
+.tasks-list li .task-text { flex:1; color:#222; font-size:14px; }
+.tasks-list li .task-actions { display:flex; gap:8px; }
+.tasks-list li.completed { opacity:0.6; text-decoration:line-through; }
 
-/* Общие секции */
-.section {
-    padding: 40px 8%;
-}
+/* add task input */
+.tasks-add { display:flex; gap:8px; margin-top:6px; }
+#newTaskInput { flex:1; padding:10px 12px; border-radius:10px; border:1px solid #e0e2ee; }
 
-.section h2 {
-    font-size: 28px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.section-text {
-    max-width: 520px;
-    color: #d1c7aa;
-    margin-bottom: 24px;
-}
-
-/* Видео-блок */
-.video-section {
-    background: #141820;
-}
-
-.video-wrapper {
-    position: relative;
-    max-width: 720px;
-    aspect-ratio: 16 / 9;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-}
-
-.video-wrapper iframe {
-    width: 100%;
-    height: 100%;
-}
-
-/* Карточки преимуществ */
-.features-section {
-    background: #101319;
-}
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-    margin-top: 16px;
-}
-
-.feature-card {
-    background: #181c25;
-    border-radius: 18px;
-    padding: 18px;
-    border: 1px solid rgba(255, 154, 43, 0.25);
-}
-
-.feature-card h3 {
-    color: #ff9a2b;
-    margin-bottom: 10px;
-    font-size: 16px;
-}
-
-.feature-card p {
-    color: #d1c7aa;
-    font-size: 14px;
-}
-
-/* Футер */
-.footer {
-    padding: 16px 8%;
-    background: #0b0d11;
-    font-size: 13px;
-    color: #a89c81;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-}
-
-.footer a {
-    color: #ff9a2b;
-    text-decoration: none;
-}
-
-/* Адаптив */
-@media (max-width: 900px) {
-    .hero {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .hero-title {
-        font-size: 38px;
-    }
-
-    .teacher-photo {
-        width: 200px;
-        height: 270px;
-    }
+/* responsive */
+@media (max-width:900px){
+    .hero { flex-direction:column; align-items:flex-start; }
+    .teacher-photo { width:180px; height:240px; }
+    .topbar { padding:0 5%; }
+    .modal-window { padding:14px; }
 }

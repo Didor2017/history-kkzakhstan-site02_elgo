@@ -7,87 +7,192 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- ===== ВЕРХНЯЯ ПАНЕЛЬ ===== -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-logo-dot"></span>
+        <span class="topbar-title">Qazaqstan Tarihy</span>
+    </div>
+
+    <div class="topbar-right">
+        <button class="topbar-btn" id="taskBtn">
+            <span class="btn-text">Задание</span>
+        </button>
+
+        <button class="topbar-btn" id="profileBtn">
+            <span class="avatar-circle">A</span>
+            <span class="btn-text">Профиль</span>
+        </button>
+
+        <button class="topbar-btn" id="contactBtn">
+            <span class="btn-text">Контакт</span>
+        </button>
+    </div>
+</div>
+<!-- ===== КОНЕЦ ВЕРХНЕЙ ПАНЕЛИ ===== -->
+
+
+<!-- ===== HERO ===== -->
 <header class="hero">
     <div class="hero-content">
         <p class="hero-tagline">ҰБТ-ҒА ТОЛЫҚ ДАЙЫНДЫҚ</p>
         <h1 class="hero-title">QAZAQSTAN TARIHY</h1>
         <div class="hero-badge">100% RESULT</div>
 
-        <p class="hero-sub">
-            Барлық кезең бір курста · Авторлық тест жинақтары
-        </p>
+        <p class="hero-sub">Барлық кезең бір курста · Авторлық тест жинақтары</p>
 
         <div class="hero-buttons">
             <a href="#trial" class="btn primary">ТЕГІН ПРОБНЫЙ САБАҚ</a>
-            <a href="tel:+77053620442" class="btn outline">+7 705 362 0442</a>
+            <a href="https://wa.me/77053620442" class="btn outline" target="_blank">+7 705 362 0442</a>
         </div>
     </div>
 
     <div class="hero-teacher">
-        <!-- сюда можно подставить фото преподавателя как фон -->
-        <div class="teacher-photo"></div>
-        <p class="teacher-label">
-            Онлайн/офлайн форматта · 10–11 сынып оқушыларына
-        </p>
+        <div class="teacher-photo" style="background-image: url('/mnt/data/1c1ffa82-989e-4bd0-a54f-d50199d71c18.png');"></div>
+        <p class="teacher-label">Онлайн/офлайн форматта · 10–11 сынып оқушыларына</p>
     </div>
 </header>
 
-<main>
-    <!-- Блок с пробным видео -->
-    <section id="trial" class="section video-section">
-        <h2>ТЕГІН ПРОБНЫЙ САБАҚ</h2>
-        <p class="section-text">
-            Мұнда сіз Қазақстан тарихынан үлгі сабақ көресіз. Видео YouTube арқылы
-            қосылған, оқушылар оны тікелей сайттан көре алады.
-        </p>
 
-        <div class="video-wrapper">
-            <!-- ВСТАВЬ СЮДА СВОЮ ССЫЛКУ НА YOUTUBE -->
-            <iframe
-                src="https://www.youtube.com/embed/FjeoBHZd5d_a767_"
-                title="Пробный урок Қазақстан тарихы"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-            </iframe>
+<!-- ===== ПРОФИЛЬ (SECTION — скрыт: потому что используем модал) ===== -->
+<!-- (оставляем секцию в DOM для прогресса, но её можно не отображать) -->
+<section id="profile" class="section profile-section hidden-by-default">
+    <!-- содержимое — модальное окно используется, так что это запас -->
+</section>
+
+
+<!-- ===== ПРОФИЛЬНЫЙ МОДАЛ (ПОЯВЛЯЕТСЯ ПО КНОПКЕ) ===== -->
+<div id="profileModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+
+        <div class="modal-content">
+            <div class="profile-avatar-big">
+                <span id="modalAvatarLetter">А</span>
+            </div>
+
+            <h2 class="profile-name" id="modalName">Айдос Ермекұлы</h2>
+            <p class="profile-username" id="modalHandle">@qaz_tarikh_student</p>
+            <p class="profile-meta">10–11 сынып · Қазақстан тарихы</p>
+
+            <!-- быстрые показатели -->
+            <div class="profile-stats small">
+                <div class="stat-item">
+                    <span class="stat-label">Көрілім</span>
+                    <span class="stat-value" id="statViews">12</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Тест</span>
+                    <span class="stat-value" id="statTests">5</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Күн қатарынан</span>
+                    <span class="stat-value" id="statStreak">4</span>
+                </div>
+            </div>
+
+            <!-- ПРОГРЕСС -->
+            <div class="profile-progress modal-progress">
+                <div class="progress-labels">
+                    <span>Жалпы прогресс</span>
+                    <span id="modalProgressPercent">60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="modalProgressFill" style="width:60%"></div>
+                </div>
+            </div>
+
+            <!-- СИСТЕМА ЗАДАНИЙ В МОДАЛЕ -->
+            <div class="tasks-block">
+                <h3>Задания</h3>
+                <p class="muted">Отмечай выполненные задания — прогресс будет сохранён.</p>
+
+                <ul id="tasksList" class="tasks-list">
+                    <!-- JS добавит задачи сюда -->
+                </ul>
+
+                <div class="tasks-add">
+                    <input id="newTaskInput" type="text" placeholder="Добавить новое задание..." />
+                    <button id="addTaskBtn" class="btn primary">Добавить</button>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <button class="btn primary" id="modalTrialBtn">Пробный сабақ</button>
+                <button class="btn outline" id="modalCloseBtn2">Закрыть</button>
+            </div>
         </div>
-    </section>
+    </div>
+</div>
 
-    <!-- Блок о курсе -->
-    <section class="section features-section">
-        <h2>НЕГІЗГІ АРТЫҚШЫЛЫҚТАР</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <h3>Барлық кезең бір курста</h3>
-                <p>
-                    Ежелгі дәуірден қазіргі уақытқа дейінгі негізгі тақырыптар жүйелі түрде түсіндіріледі.
-                </p>
-            </div>
-            <div class="feature-card">
-                <h3>Авторлық тест жинақтары</h3>
-                <p>
-                    ҰБТ форматына жақын тапсырмалар, әр сабақтан кейін бекіту жұмыстары.
-                </p>
-            </div>
-            <div class="feature-card">
-                <h3>Онлайн/офлайн формат</h3>
-                <p>
-                    Сабақтарды қалаған жерден көруге болады, қажет болса офлайн кездесулер ұйымдастырылады.
-                </p>
-            </div>
-            <div class="feature-card">
-                <h3>Кері байланыс</h3>
-                <p>
-                    Мұғаліммен байланыс, сұрақтар қою, жеке қателермен жұмыс жасау мүмкіндігі.
-                </p>
-            </div>
+
+<!-- ===== ПРОБНЫЙ САБАҚ (видео) ===== -->
+<section id="trial" class="section video-section">
+    <h2>ТЕГІН ПРОБНЫЙ САБАҚ</h2>
+    <p class="section-text">
+        Мұнда сіз Қазақстан тарихынан үлгі сабақ көресіз. Видео YouTube арқылы қосылған, оқушылар оны тікелей сайттан көре алады.
+    </p>
+
+    <div class="video-wrapper">
+        <iframe
+            src="https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID"
+            title="Пробный урок Қазақстан тарихы"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+
+<!-- ===== ПРЕИМУЩЕСТВА ===== -->
+<section class="section features-section">
+    <h2>НЕГІЗГІ АРТЫҚШЫЛЫҚТАР</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Барлық кезең бір курста</h3>
+            <p>Ежелгі дәуірден қазіргі уақытқа дейінгі негізгі тақырыптар жүйелі түрде түсіндіріледі.</p>
         </div>
-    </section>
-</main>
+        <div class="feature-card">
+            <h3>Авторлық тест жинақтары</h3>
+            <p>ҰБТ форматына жақын тапсырмалар және бекіту жұмыстары.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Онлайн/офлайн формат</h3>
+            <p>Сабақтарды қалаған жерден көруге болады.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Кері байланыс</h3>
+            <p>Мұғаліммен байланыс, сұрақтар қою, жеке қателермен жұмыс жасау мүмкіндігі.</p>
+        </div>
+    </div>
+</section>
 
+
+<!-- ===== ЧАТ С ҰСТАЗБЕН ===== -->
+<section id="contact" class="section contact-section">
+    <h2>ЧАТ С ҰСТАЗБЕН</h2>
+    <p class="section-text">
+        Мұнда оқушы мұғалімге сұрақ қоя алады.
+    </p>
+
+    <div class="contact-actions">
+        <a class="btn primary" href="https://wa.me/77053620442?text=Сәлем,%20мұғалім!%20Менде%20сұрақ%20бар" target="_blank">
+            Жазу WhatsApp арқылы
+        </a>
+
+        <a class="btn outline" href="mailto:teacher@example.com">
+            Жазу e-mail арқылы
+        </a>
+    </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
 <footer class="footer">
     <p>Qazaqstan Tarihy · ҰБТ-ға дайындық курсы</p>
-    <p>Байланыс: <a href="tel:+77053620442">+7 705 362 0442</a></p>
+    <p>Байланыс: <a href="https://wa.me/77053620442">+7 705 362 0442</a></p>
 </footer>
 
 <script src="script.js"></script>
